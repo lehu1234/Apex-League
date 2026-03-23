@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX LEAGUE — Rocket League Digital Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060B14;
+    --surface: #0D1624;
+    --surface2: #121E30;
+    --surface3: #1A2A40;
+    --cyan: #00D4FF;
+    --cyan-dim: #007A99;
+    --gold: #FFB800;
+    --gold-dim: #7A5700;
+    --red: #FF3D3D;
+    --white: #F0F4FF;
+    --grey: #6B7FA0;
+    --grey2: #3A4D68;
+    --border: rgba(0,212,255,0.12);
+    --border2: rgba(0,212,255,0.25);
+    --text: #C8D8F0;
+    --bronze: #CD7F32;
+    --silver: #B0BEC5;
+    --plat: #00BFFF;
+    --diamond: #4488FF;
+    --champ: #AA44FF;
+    --gc: #FF6600;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --r: 8px;
+    --rl: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ───────────────────────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,11,20,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--cyan); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cart-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: var(--r);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .cart-btn:hover { background: var(--surface3); border-color: var(--cyan); }
+
+  .cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--cyan);
+    color: var(--bg);
+    font-size: 10px;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+  }
+  .cart-count.pop { transform: scale(1.4); }
+
+  /* ─── HERO ──────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 5% 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(255,184,0,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--cyan);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 96px);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hero h1 .cyan { color: var(--cyan); }
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--grey);
+    font-weight: 300;
+    margin-bottom: 36px;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 32px;
+    border-radius: var(--r);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: #00F0FF; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,212,255,0.25); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 13px 28px;
+    border-radius: var(--r);
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-stats {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--cyan);
+  }
+  .stat-card .num {
+    font-family: var(--font-display);
+    font-size: 44px;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: 1;
+    display: block;
+  }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--grey);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ─── SECTION COMMON ────────────────────────────────────────────── */
+  section {
+    padding: 80px 5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: var(--grey);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 560px;
+  }
+
+  /* ─── MARQUEE ───────────────────────────────────────────────────── */
+  .marquee-wrap {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--grey2);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .marquee-item .dot {
+    width: 5px; height: 5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── PRODUCT GRID ──────────────────────────────────────────────── */
+  .filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(0,212,255,0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+
+  .product-card.featured {
+    border-color: var(--gold-dim);
+  }
+  .product-card.featured:hover {
+    border-color: var(--gold);
+  }
+
+  .product-card-img {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+  .badge-bestseller { background: var(--gold); color: #1A0E00; }
+  .badge-new { background: var(--cyan); color: var(--bg); }
+  .badge-bundle { background: var(--champ); color: white; }
+  .badge-hot { background: var(--red); color: white; }
+
+  .product-card-body {
+    padding: 20px;
+  }
+
+  .product-rank-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rank-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .rank-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .product-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    color: var(--grey);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .product-includes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .include-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .price-wrap { display: flex; align-items: baseline; gap: 8px; }
+  .price {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .price-orig {
+    font-size: 14px;
+    color: var(--grey2);
+    text-decoration: line-through;
+  }
+  .price-save {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .add-btn {
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--r);
+    padding: 10px 20px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .add-btn:hover { background: #00F0FF; transform: scale(1.04); }
+  .add-btn:active { transform: scale(0.97); }
+  .add-btn.added { background: #00BB44; }
+
+  /* Product visual art */
+  .prod-art {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── BUNDLES ───────────────────────────────────────────────────── */
+  .bundle-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,184,0,0.2);
+    border-radius: var(--rl);
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .bundle-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--cyan) 100%);
+  }
+  .bundle-tag {
+    display: inline-block;
+    background: rgba(255,184,0,0.12);
+    border: 1px solid rgba(255,184,0,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .bundle-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .bundle-desc {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .bundle-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .bundle-items li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .bundle-items li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .bundle-price-area {
+    text-align: center;
+    background: var(--surface2);
+    border: 1px solid rgba(255,184,0,0.15);
+    border-radius: var(--rl);
+    padding: 28px;
+  }
+  .bundle-orig { font-size: 15px; color: var(--grey2); text-decoration: line-through; margin-bottom: 4px; }
+  .bundle-price {
+    font-family: var(--font-display);
+    font-size: 56px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .bundle-save {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* ─── TESTIMONIALS ──────────────────────────────────────────────── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .testi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 24px;
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .testi-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 600; color: var(--white); }
+  .testi-rank { font-size: 11px; color: var(--grey); }
+
+  /* ─── FAQ ───────────────────────────────────────────────────────── */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--cyan); }
+  .faq-icon {
+    width: 22px; height: 22px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--cyan);
+    transition: transform 0.3s;
+  }
+  .faq-icon.open { transform: rotate(45deg); }
+  .faq-a {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.8;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .faq-a.open { max-height: 300px; padding-bottom: 20px; }
+
+  /* ─── CART DRAWER ───────────────────────────────────────────────── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: 420px;
+    max-width: 95vw;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border2);
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .cart-header h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .cart-close {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .cart-close:hover { color: var(--white); border-color: var(--border2); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+  }
+  .cart-items::-webkit-scrollbar { width: 4px; }
+  .cart-items::-webkit-scrollbar-track { background: transparent; }
+  .cart-items::-webkit-scrollbar-thumb { background: var(--grey2); border-radius: 2px; }
+
+  .cart-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-art {
+    width: 56px; height: 56px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .cart-item-price {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+  }
+  .cart-remove {
+    background: none;
+    border: none;
+    color: var(--grey2);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+  .cart-remove:hover { color: var(--red); }
+
+  .cart-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--grey);
+  }
+  .cart-empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+  .cart-empty p { font-size: 14px; }
+
+  .cart-footer {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+  .cart-total-label { color: var(--grey); font-size: 14px; }
+  .cart-total-price {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    background: var(--cyan);
+    color: var(--bg);
+    border: none;
+    border-radius: var(--r);
+    padding: 16px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+  .checkout-btn:hover { background: #00F0FF; }
+
+  .secure-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--grey2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ─── MODAL ─────────────────────────────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--rl);
+    max-width: 640px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: scale(0.93);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-header {
+    padding: 28px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .modal-body { padding: 20px 28px 28px; }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .modal-subtitle { color: var(--grey); font-size: 14px; }
+
+  .modal-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 20px 0 10px;
+  }
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .modal-list li::before { content: '◆'; color: var(--cyan); font-size: 8px; margin-top: 4px; flex-shrink: 0; }
+
+  .modal-footer {
+    padding: 0 28px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .modal-price {
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .modal-price sub { font-size: 20px; }
+
+  /* ─── FOOTER ────────────────────────────────────────────────────── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 30px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand p {
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--grey);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cyan); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom p {
+    color: var(--grey2);
+    font-size: 12px;
+  }
+  .payment-badges {
+    display: flex;
+    gap: 8px;
+  }
+  .pay-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--grey);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── UTILITY ───────────────────────────────────────────────────── */
+  .text-cyan { color: var(--cyan); }
+  .text-gold { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .hero { min-height: auto; padding: 60px 5% 40px; }
+    .bundle-card { grid-template-columns: 1fr; gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── TOASTER ───────────────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface2);
+    border: 1px solid var(--cyan);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: var(--r);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="logo">APEX<span>LEAGUE</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#bundles">Bundles</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Instant Digital Download</div>
+    <h1>RANK UP<br>OR <span class="gold">STAY</span><br><span class="cyan">BRONZE</span></h1>
+    <p class="hero-sub">Pro-grade training guides, coaching systems, and strategy packs built for every rank. Download instantly. Start climbing today.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop All Products →</a>
+      <a href="#bundles" class="btn-outline">View Bundles</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="num">2400+</span>
+      <span class="label">Customers</span>
+    </div>
+    <div class="stat-card" style="--cyan: #FFB800;">
+      <span class="num">4.9★</span>
+      <span class="label">Avg Rating</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">11</span>
+      <span class="label">Products</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ───────────────────────────────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ─── PRODUCTS ─────────────────────────────────────────────────────── -->
+<section id="products">
+  <span class="section-tag">Digital Products</span>
+  <h2 class="section-title">SHOP THE COLLECTION</h2>
+  <p class="section-sub">Every guide is a ready-to-sell digital download. Fully customizable with your branding.</p>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('guide', this)">Guides</button>
+    <button class="filter-btn" onclick="filterProducts('coaching', this)">Coaching</button>
+    <button class="filter-btn" onclick="filterProducts('tools', this)">Tools & Templates</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ─── BUNDLES ───────────────────────────────────────────────────────── -->
+<section id="bundles" style="background: var(--surface2);">
+  <span class="section-tag">Best Value</span>
+  <h2 class="section-title">POWER BUNDLES</h2>
+  <p class="section-sub">Stack multiple products and save up to 65%. The fastest way to build a full product catalog.</p>
+
+  <div id="bundlesContainer"></div>
+</section>
+
+<!-- ─── REVIEWS ───────────────────────────────────────────────────────── -->
+<section id="reviews">
+  <span class="section-tag">Social Proof</span>
+  <h2 class="section-title">WHAT PLAYERS SAY</h2>
+  <p class="section-sub">Real results from real players who used our guides to rank up.</p>
+  <div class="testi-grid" id="testiGrid"></div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────────────── -->
+<section id="faq" style="background: var(--surface2);">
+  <span class="section-tag">Support</span>
+  <h2 class="section-title">FAQ</h2>
+  <p class="section-sub">Everything you need to know before buying.</p>
+  <div style="max-width: 720px;" id="faqContainer"></div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="font-size: 24px;">APEX<span>LEAGUE</span></a>
+      <p>Premium Rocket League digital products. Rank up faster with proven systems, coaching guides, and training tools.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">All Guides</a></li>
+        <li><a href="#bundles">Bundle Deals</a></li>
+        <li><a href="#products">Coaching Tools</a></li>
+        <li><a href="#products">Training Packs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">License Info</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">Discord Server</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ApexLeague. All rights reserved. Not affiliated with Psyonix or Epic Games.</p>
+    <div class="payment-badges">
+      <span class="pay-badge">VISA</span>
+      <span class="pay-badge">MC</span>
+      <span class="pay-badge">AMEX</span>
+      <span class="pay-badge">PAYPAL</span>
+      <span class="pay-badge">STRIPE</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── CART DRAWER ───────────────────────────────────────────────────── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>YOUR CART</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout Securely →</button>
+    <div class="secure-note">🔒 Secure checkout &nbsp;·&nbsp; Instant delivery &nbsp;·&nbsp; 30-day guarantee</div>
+  </div>
+</div>
+
+<!-- ─── PRODUCT MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal"></div>
+</div>
+
+<!-- ─── TOAST ─────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ───────────────────────────────────────────────────────────────
+const products = [
+  {
+    id: 1,
+    title: "COMPLETE RANK-UP GUIDE",
+    subtitle: "Bronze → Grand Champion",
+    desc: "The definitive 32-page PDF covering every rank from Bronze to Grand Champion. Mechanics, rotation, mindset & training packs.",
+    price: 17,
+    orig: 27,
+    badge: "bestseller",
+    badgeText: "Bestseller",
+    category: "guide",
+    rankColor: "#00D4FF",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#0D2435 0%,#0A1825 100%)",
+    accentColor: "#00D4FF",
+    includes: ["32-Page PDF", "6 Rank Chapters", "Training Pack Codes", "Weekly Schedule"],
+    icon: "📘",
+    pages: 32,
+    downloads: 1840,
+    fullDesc: [
+      "32-page professionally designed PDF guide",
+      "Rank-by-rank breakdown: Bronze → Silver → Gold → Platinum → Diamond → Champion → GC",
+      "Rank-specific mistake lists & exact fixes",
+      "Core mechanics training plan for every level",
+      "6 curated training pack codes (one per rank tier)",
+      "Weekly training schedule template",
+      "Ranked mindset & tilt management framework",
+      "Free tools & resource list (BakkesMod, ballchasing.com, etc.)",
+      "Fully customizable — add your own branding & resell",
+    ]
+  },
+  {
+    id: 2,
+    title: "BRONZE TO GOLD STARTER",
+    subtitle: "Perfect for beginners",
+    desc: "Focused on the fundamentals. Car control, boost management, basic rotation, and the mindset shifts that get you out of low ranks fast.",
+    price: 9,
+    orig: null,
+    badge: "new",
+    badgeText: "New",
+    category: "guide",
+    rankColor: "#CD7F32",
+    rankLabel: "Bronze → Gold",
+    bgColor: "linear-gradient(135deg,#2A1500 0%,#1A0D00 100%)",
+    accentColor: "#CD7F32",
+    includes: ["18-Page PDF", "2 Training Packs", "Drill Checklist"],
+    icon: "🥉",
+    pages: 18,
+    downloads: 620,
+    fullDesc: [
+      "18-page focused guide for Bronze, Silver, and Gold players",
+      "Top 10 Bronze mistakes & exact corrections",
+      "Boost management system that instantly reduces errors",
+      "Basic rotation drills for 2v2 and 3v3",
+      "2 beginner-friendly training pack codes",
+      "Daily drill checklist (printable)",
+      "Mindset resets for players who rage-quit frequently",
+      "Fully editable — white-label and resell",
+    ]
+  },
+  {
+    id: 3,
+    title: "DIAMOND DESTROYER",
+    subtitle: "Plat → Diamond guide",
+    desc: "Break through the Platinum ceiling with fast aerials, wall reads, and the decision-making system that Diamond players run every game.",
+    price: 14,
+    orig: 19,
+    badge: "hot",
+    badgeText: "🔥 Hot",
+    category: "guide",
+    rankColor: "#4488FF",
+    rankLabel: "Platinum → Diamond",
+    bgColor: "linear-gradient(135deg,#040D2A 0%,#020815 100%)",
+    accentColor: "#4488FF",
+    includes: ["22-Page PDF", "3 Training Packs", "VOD Review Template"],
+    icon: "💎",
+    pages: 22,
+    downloads: 910,
+    fullDesc: [
+      "22-page advanced guide targeting the Plat → Diamond breakthrough",
+      "Fast aerial input timing with frame-by-frame breakdown",
+      "Wall read patterns — the 7 most common trajectories",
+      "Shadow defense & 50/50 decision framework",
+      "3 targeted training pack codes (wall plays, aerials, shots)",
+      "VOD review template — what to look for, how to log errors",
+      "Boost management at competitive level",
+      "Positioning maps for 2v2 and 3v3",
+    ]
+  },
+  {
+    id: 4,
+    title: "GC BLUEPRINT",
+    subtitle: "Champion → Grand Champion",
+    desc: "The final climb. Mental consistency, adaptation, advanced mechanics, and the invisible habits that separate Champion from Grand Champion.",
+    price: 19,
+    orig: 29,
+    badge: null,
+    category: "guide",
+    rankColor: "#FF6600",
+    rankLabel: "Champion → GC",
+    bgColor: "linear-gradient(135deg,#2A1200 0%,#180900 100%)",
+    accentColor: "#FF6600",
+    includes: ["28-Page PDF", "GC Training Pack", "Mental Log Template"],
+    icon: "🏆",
+    pages: 28,
+    downloads: 380,
+    fullDesc: [
+      "28-page elite-level guide for Champion-rank players",
+      "Adaptation strategy — how to read and counter opponent styles",
+      "Clutch performance framework — how to perform under pressure",
+      "Advanced mechanics: ceiling shots, reset aerials, musty flick",
+      "Mental log template — track mood, errors, and session quality",
+      "1 curated GC-level training pack code",
+      "Session cap and anti-tilt protocols used by pros",
+      "Resell license included — fully customizable branding",
+    ]
+  },
+  {
+    id: 5,
+    title: "1V1 DOMINATION",
+    subtitle: "Master solo play",
+    desc: "The 1v1 mode demands a completely different skill set. Fakes, spacing, boost control, and the mental game of solo competition.",
+    price: 12,
+    orig: null,
+    badge: null,
+    category: "guide",
+    rankColor: "#AA44FF",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#1A0A2A 0%,#0D0517 100%)",
+    accentColor: "#AA44FF",
+    includes: ["16-Page PDF", "2 Training Packs", "Fake & Bait Guide"],
+    icon: "⚡",
+    pages: 16,
+    downloads: 490,
+    fullDesc: [
+      "16-page 1v1 specialist guide",
+      "Spacing and defensive positioning in solo play",
+      "Fakes, double-commits, and bait psychology",
+      "Boost control — never run out when it counts",
+      "2 training pack codes optimized for 1v1 scenarios",
+      "Mindset differences between 1v1 and team play",
+      "Comeback mechanics — how to win from 0-2 deficits",
+    ]
+  },
+  {
+    id: 6,
+    title: "COACHING CLIENT SYSTEM",
+    subtitle: "For coaches & creators",
+    desc: "Everything a Rocket League coach needs: intake forms, session trackers, homework templates, and a done-for-you coaching package.",
+    price: 29,
+    orig: 49,
+    badge: "bundle",
+    badgeText: "PRO",
+    category: "coaching",
+    rankColor: "#FFB800",
+    rankLabel: "Coaches",
+    bgColor: "linear-gradient(135deg,#1A1400 0%,#0D0A00 100%)",
+    accentColor: "#FFB800",
+    includes: ["Client Intake Form", "Session Tracker", "Homework Templates", "Pricing Guide"],
+    icon: "📋",
+    pages: null,
+    downloads: 215,
+    fullDesc: [
+      "Client intake questionnaire (Google Forms template)",
+      "Session tracker spreadsheet — log every client game",
+      "Homework assignment templates by rank (Bronze → Diamond)",
+      "Coaching session outline — what to cover in 30/60/90 min sessions",
+      "Pricing guide — what to charge at every experience level",
+      "Gumroad/Payhip setup guide — how to sell coaching online",
+      "Email follow-up templates for client retention",
+      "Contract template for paid coaching relationships",
+    ]
+  },
+  {
+    id: 7,
+    title: "TRAINING PACK MEGAPACK",
+    subtitle: "150+ curated pack codes",
+    desc: "The largest curated collection of Rocket League training pack codes, sorted by rank, mechanic, and difficulty. Never run out of things to practice.",
+    price: 7,
+    orig: null,
+    badge: null,
+    category: "tools",
+    rankColor: "#00D4FF",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#001A20 0%,#000D12 100%)",
+    accentColor: "#00D4FF",
+    includes: ["150+ Pack Codes", "Sorted by Rank", "Mechanic Index", "Difficulty Rating"],
+    icon: "🎯",
+    pages: null,
+    downloads: 1200,
+    fullDesc: [
+      "150+ verified and working training pack codes",
+      "Organized by: rank tier, mechanic type, and difficulty (1–5 stars)",
+      "Categories: aerials, wall shots, dribbling, redirects, saves, kickoffs",
+      "Includes community-voted best packs per category",
+      "New packs added monthly (free updates)",
+      "PDF and spreadsheet format",
+      "Quick-scan index for finding the right pack fast",
+    ]
+  },
+  {
+    id: 8,
+    title: "ROTATION CHEAT SHEET",
+    subtitle: "Print & play reference card",
+    desc: "A single, gorgeous printable poster with every rotation rule, positioning diagram, and rotation mistake to avoid — for 1v1, 2v2, and 3v3.",
+    price: 5,
+    orig: null,
+    badge: "new",
+    badgeText: "New",
+    category: "tools",
+    rankColor: "#00BFFF",
+    rankLabel: "Gold → Diamond",
+    bgColor: "linear-gradient(135deg,#001525 0%,#000C16 100%)",
+    accentColor: "#00BFFF",
+    includes: ["Print-Ready PDF", "3 Game Modes", "A4 + Letter Size"],
+    icon: "🗺️",
+    pages: 2,
+    downloads: 740,
+    fullDesc: [
+      "2-page print-ready PDF (A4 and Letter size included)",
+      "3v3 rotation triangle diagram with annotated positions",
+      "2v2 rotation rules — simplified and memorizable",
+      "1v1 spacing chart",
+      "Top 8 rotation mistakes (with visual examples)",
+      "Quick-reference boost priority map",
+      "Printable — pin it next to your setup",
+    ]
+  },
+  {
+    id: 9,
+    title: "MENTAL GAME PLAYBOOK",
+    subtitle: "The psychology of ranking up",
+    desc: "The most underrated guide in Rocket League. Covers tilt, ego, consistency, session structure, and the exact mental frameworks pros use.",
+    price: 11,
+    orig: null,
+    badge: null,
+    category: "guide",
+    rankColor: "#FF3D3D",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#200808 0%,#120404 100%)",
+    accentColor: "#FF3D3D",
+    includes: ["20-Page PDF", "Session Journal", "Tilt Reset Protocol"],
+    icon: "🧠",
+    pages: 20,
+    downloads: 560,
+    fullDesc: [
+      "20-page deep dive into the psychology of competitive gaming",
+      "Tilt identification — how to know before it destroys your session",
+      "Tilt Reset Protocol — 5-step system to recover mid-session",
+      "Loss streak management — what to do after 3+ losses",
+      "Ego check framework — how to self-assess without excuses",
+      "Session journal template (daily & weekly)",
+      "Mindset differences between Bronze and Grand Champion players",
+      "Focus triggers — how to enter peak performance state on demand",
+    ]
+  },
+  {
+    id: 10,
+    title: "VOD REVIEW SYSTEM",
+    subtitle: "Learn 10x faster from replays",
+    desc: "A structured system for reviewing your own replays. Includes error-logging templates, focus checklists, and weekly review frameworks.",
+    price: 9,
+    orig: null,
+    badge: null,
+    category: "coaching",
+    rankColor: "#B0BEC5",
+    rankLabel: "Silver → Champion",
+    bgColor: "linear-gradient(135deg,#101820 0%,#080E14 100%)",
+    accentColor: "#B0BEC5",
+    includes: ["VOD Template", "Error Log Sheet", "Weekly Review Form"],
+    icon: "📹",
+    pages: null,
+    downloads: 310,
+    fullDesc: [
+      "Structured VOD review methodology used by ranked coaches",
+      "Error log spreadsheet — categorize mistakes by type (positioning, rotation, mechanic, decision)",
+      "Weekly review form — track trends over time",
+      "What to look for in each rank tier",
+      "ballchasing.com integration guide",
+      "BakkesMod replay tool tips",
+      "How to turn VOD errors into training pack practice",
+    ]
+  },
+  {
+    id: 11,
+    title: "STORE STARTER KIT",
+    subtitle: "Launch your own RL store",
+    desc: "Everything you need to start selling Rocket League digital products today. Includes store setup guide, product pricing, and marketing templates.",
+    price: 24,
+    orig: 39,
+    badge: "hot",
+    badgeText: "🔥 Hot",
+    category: "coaching",
+    rankColor: "#FFB800",
+    rankLabel: "Sellers & Coaches",
+    bgColor: "linear-gradient(135deg,#1A1000 0%,#0D0800 100%)",
+    accentColor: "#FFB800",
+    includes: ["Gumroad Setup Guide", "Pricing Sheet", "Email Templates", "Social Templates"],
+    icon: "🚀",
+    pages: null,
+    downloads: 175,
+    fullDesc: [
+      "Step-by-step Gumroad and Payhip store setup guide",
+      "Product pricing strategy sheet — what to charge at every tier",
+      "10 done-for-you product description templates",
+      "5 social media caption templates (Twitter, TikTok, Instagram)",
+      "3 email sequences (welcome, follow-up, upsell)",
+      "Bundle strategy guide — how to package products for max revenue",
+      "Creator branding guide — naming, logo, and positioning",
+      "Free traffic strategies for Rocket League creators",
+    ]
+  }
+  ,
+  {
+    id: 12,
+    title: "THE KICKOFF BIBLE",
+    subtitle: "Master every kickoff situation",
+    desc: "Every kickoff position, all 12 kickoff types, fake systems, counter tables, and a 30-day mastery plan. The most complete kickoff guide ever made.",
+    price: 14,
+    orig: null,
+    badge: "new",
+    badgeText: "New",
+    category: "guide",
+    rankColor: "#00E5AA",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#050F0A 0%,#0A1A12 100%)",
+    accentColor: "#00E5AA",
+    includes: ["16-Page PDF", "12 Kickoff Types", "Counter Table", "6 Pack Codes"],
+    icon: "⚽",
+    pages: 16,
+    downloads: 340,
+    fullDesc: [
+      "16-page complete kickoff mastery system",
+      "All 5 kickoff positions with boost routes and win conditions",
+      "12 kickoff types: diagonal, cheat, stutter, fake, double fake, ceiling, wave dash, pinch + more",
+      "Full counter table — opponent does X, you do Y",
+      "Fake kickoff decision tree with exact timing breakdowns",
+      "2v2 and 3v3 kickoff coordination systems",
+      "Post-kickoff positioning for every possible outcome",
+      "6 training pack codes + 30-day mastery plan",
+      "Resell license included — fully customizable branding",
+    ]
+  },
+  {
+    id: 13,
+    title: "2V2 CHEMISTRY GUIDE",
+    subtitle: "The complete doubles playbook",
+    desc: "Rotation systems, offensive combos, defensive assignments, communication frameworks, and solo queue conventions — the most complete 2v2 guide available.",
+    price: 16,
+    orig: null,
+    badge: "new",
+    badgeText: "New",
+    category: "guide",
+    rankColor: "#FF2D78",
+    rankLabel: "All Ranks",
+    bgColor: "linear-gradient(135deg,#0F050A 0%,#1C0A14 100%)",
+    accentColor: "#FF2D78",
+    includes: ["22-Page PDF", "5 Combo Plays", "Defense System", "6 Pack Codes"],
+    icon: "🤝",
+    pages: 22,
+    downloads: 280,
+    fullDesc: [
+      "22-page complete 2v2 doubles strategy guide",
+      "Binary rotation system — the framework that eliminates double commits",
+      "5 offensive combo plays: pass & follow, wall redirect, demo setup, bait & pass, delayed follow",
+      "Full defensive assignment system with switch timing protocol",
+      "3-level communication framework: positional → play calling → full coordination",
+      "Solo queue conventions — how to win with complete strangers",
+      "Rank-by-rank 2v2 adjustments from Gold through Grand Champion",
+      "6 training pack codes + 30-day doubles improvement plan",
+      "Resell license included — fully customizable branding",
+    ]
+  }
+
+];
+
+const bundles = [
+  {
+    id: 'b1',
+    tag: "Ultimate Bundle",
+    title: "THE COMPLETE ARSENAL",
+    desc: "Every guide, every tool, every system. This is the full catalog — perfect for coaches, creators, or players who want everything in one place.",
+    items: [
+      "Complete Rank-Up Guide (Bronze → GC)",
+      "Bronze to Gold Starter Guide",
+      "Diamond Destroyer Guide",
+      "GC Blueprint",
+      "1v1 Domination Guide",
+      "Mental Game Playbook",
+      "Training Pack Megapack (150+ codes)",
+      "Rotation Cheat Sheet",
+      "Coaching Client System",
+      "VOD Review System",
+      "Store Starter Kit",
+      "The Kickoff Bible",
+      "2v2 Chemistry Guide",
+    ],
+    origTotal: 186,
+    price: 67,
+    productIds: [1,2,3,4,5,6,7,8,9,10,11,12,13]
+  },
+  {
+    id: 'b2',
+    tag: "Player Bundle",
+    title: "RANK UP PACK",
+    desc: "The essentials for any player serious about climbing. The main guide, mental game framework, training packs, and the rotation cheat sheet.",
+    items: [
+      "Complete Rank-Up Guide",
+      "Mental Game Playbook",
+      "Training Pack Megapack",
+      "Rotation Cheat Sheet",
+      "VOD Review System",
+    ],
+    origTotal: 59,
+    price: 29,
+    productIds: [1,9,7,8,10]
+  }  ,
+  {
+    id: 'b3',
+    tag: "Specialist Bundle",
+    title: "DOUBLES DOMINATION PACK",
+    desc: "Master every kickoff and unlock doubles chemistry. The Kickoff Bible plus the 2v2 Chemistry Guide — two guides that complement each other perfectly.",
+    items: [
+      "The Kickoff Bible (16 pages)",
+      "2v2 Chemistry Guide (22 pages)",
+      "12 Kickoff Types + Counter Table",
+      "5 Offensive Combo Plays",
+      "Defensive Switch System",
+      "12 Training Pack Codes Total",
+    ],
+    origTotal: 30,
+    price: 22,
+    productIds: [12,13]
+  }
+
+];
+
+const testimonials = [
+  { name: "KickoffKing_RL", rank: "Gold → Diamond", text: "The Kickoff Bible is insane. I went from losing every kickoff to winning 70%+ in one week. The counter table alone changed my game completely.", color: "#00E5AA", initials: "KK" },
+  { name: "DuoChemistry", rank: "Plat → Diamond in 2v2", text: "Bought the 2v2 Chemistry Guide with my duo partner. We both read it the same day and immediately stopped double committing. Jumped two divisions in a week.", color: "#FF2D78", initials: "DC" },
+  { name: "XYLO", rank: "Silver II → Platinum I", text: "Went from Silver II to Platinum I in 6 weeks. The rotation chapter alone was worth 10x the price.", color: "#00BFFF", initials: "XY" },
+  { name: "CrunchRL", rank: "Gold → Diamond", text: "I've bought 5 coaching guides. This one is actually actionable. No fluff, just direct fixes for each rank.", color: "#FFB800", initials: "CR" },
+  { name: "NightDrift", rank: "Plat → Diamond III", text: "The VOD review system changed how I practice completely. I find errors in 10 minutes that I used to miss for months.", color: "#4488FF", initials: "ND" },
+  { name: "SolarKick", rank: "Champion I → GC", text: "The GC Blueprint is legit. I'd been stuck at Champ I for 2 seasons. Hit GC 3 weeks after reading this.", color: "#FF6600", initials: "SK" },
+  { name: "Parallax_RL", rank: "Bronze → Gold", text: "Bought the Starter Kit to launch my own RL store. Had my first sale within 48 hours. Literally pays for itself.", color: "#FFB800", initials: "PA" },
+  { name: "ZeroG", rank: "Silver III → Plat II", text: "The mental game guide is genuinely underrated. Fixed my tilt problem that had been holding me back for years.", color: "#FF3D3D", initials: "ZG" },
+];
+
+const faqs = [
+  { q: "What format are the products in?", a: "All guides are delivered as downloadable PDF files. Tools and templates are provided as PDFs and/or Google Sheets/Forms templates (link provided after purchase). You'll receive a download link immediately after checkout." },
+  { q: "Are these resellable / white-label?", a: "Yes! All products come with a resell license. You can add your own branding, logo, and contact info, then sell them as your own digital products on any platform (Gumroad, Etsy, Payhip, your own site, etc.)." },
+  { q: "How is delivery handled?", a: "Delivery is instant. After purchase you receive a download link via email and on the confirmation page. There's nothing to wait for — you can start using your products in minutes." },
+  { q: "What's the refund policy?", a: "We offer a 30-day satisfaction guarantee. If you're not happy with your purchase for any reason, reach out and we'll make it right — refund or exchange." },
+  { q: "Do the training pack codes actually work?", a: "All codes were verified before publishing. We update the pack code list quarterly to replace any expired codes. Bundle and guide buyers get free updates." },
+  { q: "Is this guide up to date with the current Rocket League season?", a: "Core mechanics and strategy content is evergreen and doesn't change between seasons. MMR ranges are updated each edition. The strategies in this guide are based on timeless principles, not patch-specific meta." },
+  { q: "Can I use these to build a coaching business?", a: "Absolutely. The Coaching Client System product is specifically built for this. Many of our customers use the guides as the foundation of a paid coaching service or a digital product store." },
+];
+
+// ── STATE ───────────────────────────────────────────────────────────────
+let cart = [];
+let activeFilter = 'all';
+let currentProduct = null;
+
+// ── RENDER MARQUEE ──────────────────────────────────────────────────────
+function renderMarquee() {
+  const items = ["BRONZE","SILVER","GOLD","PLATINUM","DIAMOND","CHAMPION","GRAND CHAMPION","INSTANT DOWNLOAD","RESELL LICENSE","30-DAY GUARANTEE","2400+ CUSTOMERS"];
+  const track = document.getElementById('marqueeTrack');
+  let html = '';
+  for (let i = 0; i < 3; i++) {
+    items.forEach(item => {
+      html += `<span class="marquee-item"><span class="dot"></span>${item}</span>`;
+    });
+  }
+  track.innerHTML = html;
+}
+
+// ── PRODUCT ART SVG ─────────────────────────────────────────────────────
+function makeProductArt(product) {
+  const c = product.accentColor;
+  const icons = { "📘":"B","📋":"C","🎯":"T","🗺️":"M","🧠":"Ψ","📹":"▶","🚀":"▲","🥉":"III","💎":"◈","🏆":"★","⚡":"↯" };
+  const letter = icons[product.icon] || product.icon;
+  return `
+    <svg width="90" height="90" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="glow${product.id}" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="${c}" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="${c}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="45" cy="45" r="44" fill="url(#glow${product.id})"/>
+      <polygon points="45,12 78,30 78,60 45,78 12,60 12,30" fill="none" stroke="${c}" stroke-width="1.5" stroke-opacity="0.4"/>
+      <polygon points="45,22 68,34 68,56 45,68 22,56 22,34" fill="${c}" fill-opacity="0.08" stroke="${c}" stroke-width="1" stroke-opacity="0.6"/>
+      <text x="45" y="52" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="22" fill="${c}" fill-opacity="0.95">${letter}</text>
+    </svg>`;
+}
+
+// ── RENDER PRODUCTS ─────────────────────────────────────────────────────
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => {
+    const inCart = cart.some(c => c.id === p.id);
+    const badgeHtml = p.badge ? `<div class="product-badge badge-${p.badge}">${p.badgeText}</div>` : '';
+    const origHtml = p.orig ? `<span class="price-orig">$${p.orig}</span>` : '';
+    const saveHtml = p.orig ? `<span class="price-save">Save $${p.orig - p.price}</span>` : '';
+    const pagesHtml = p.pages ? `<span class="include-tag">${p.pages} Pages</span>` : '';
+    return `
+    <div class="product-card ${p.badge === 'bestseller' ? 'featured' : ''}" onclick="openModal(${p.id})">
+      <div class="product-card-img" style="background: ${p.bgColor}">
+        ${badgeHtml}
+        <div class="prod-art">${makeProductArt(p)}</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-rank-bar">
+          <div class="rank-dot" style="background:${p.rankColor}"></div>
+          <span class="rank-label" style="color:${p.rankColor}">${p.rankLabel}</span>
+        </div>
+        <div class="product-title">${p.title}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-includes">
+          ${pagesHtml}
+          ${p.includes.slice(0,3).map(i => `<span class="include-tag">${i}</span>`).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="price-wrap">
+            <span class="price">$${p.price}</span>
+            ${origHtml}${saveHtml}
+          </div>
+          <button class="add-btn ${inCart ? 'added' : ''}" id="addbtn-${p.id}" onclick="addToCart(event, ${p.id})">
+            ${inCart ? '✓ Added' : '+ Add'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterProducts(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── RENDER BUNDLES ──────────────────────────────────────────────────────
+function renderBundles() {
+  const container = document.getElementById('bundlesContainer');
+  container.innerHTML = bundles.map(b => {
+    const inCart = cart.some(c => c.id === b.id);
+    return `
+    <div class="bundle-card">
+      <div>
+        <div class="bundle-tag">${b.tag}</div>
+        <div class="bundle-title">${b.title}</div>
+        <div class="bundle-desc">${b.desc}</div>
+        <ul class="bundle-items">
+          ${b.items.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      </div>
+      <div>
+        <div class="bundle-price-area">
+          <div class="bundle-orig">Total if bought separately: $${b.origTotal}</div>
+          <div class="bundle-price">$${b.price}</div>
+          <div class="bundle-save">YOU SAVE $${b.origTotal - b.price} (${Math.round((1-b.price/b.origTotal)*100)}% OFF)</div>
+          <button class="add-btn ${inCart ? 'added' : ''}" style="width:100%;justify-content:center;padding:14px 20px;font-size:15px;" id="addbtn-${b.id}" onclick="addBundleToCart(event, '${b.id}')">
+            ${inCart ? '✓ Bundle Added' : '+ Add Bundle to Cart'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER TESTIMONIALS ─────────────────────────────────────────────────
+function renderTestimonials() {
+  document.getElementById('testiGrid').innerHTML = testimonials.map(t => `
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"${t.text}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:${t.color}22;color:${t.color}">${t.initials}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-rank">${t.rank}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── RENDER FAQ ──────────────────────────────────────────────────────────
+function renderFAQ() {
+  document.getElementById('faqContainer').innerHTML = faqs.map((f, i) => `
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        ${f.q}
+        <span class="faq-icon" id="faqicon${i}">+</span>
+      </button>
+      <div class="faq-a" id="faqa${i}">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFAQ(i) {
+  const a = document.getElementById(`faqa${i}`);
+  const icon = document.getElementById(`faqicon${i}`);
+  const isOpen = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(el => { el.classList.remove('open'); el.textContent = '+'; });
+  if (!isOpen) {
+    a.classList.add('open');
+    icon.classList.add('open');
+    icon.textContent = '+';
+  }
+}
+
+// ── CART ────────────────────────────────────────────────────────────────
+function addToCart(e, id) {
+  e.stopPropagation();
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  if (cart.some(c => c.id === id)) { showToast(`${product.title} already in cart!`); return; }
+  cart.push({ id, title: product.title, price: product.price, icon: product.icon, accentColor: product.accentColor });
+  updateCartUI();
+  showToast(`✓ ${product.title} added to cart`);
+  const btn = document.getElementById(`addbtn-${id}`);
+  if (btn) { btn.textContent = '✓ Added'; btn.classList.add('added'); }
+  renderProducts(activeFilter);
+}
+
+function addBundleToCart(e, bundleId) {
+  e.stopPropagation();
+  const bundle = bundles.find(b => b.id === bundleId);
+  if (!bundle) return;
+  if (cart.some(c => c.id === bundleId)) { showToast('Bundle already in cart!'); return; }
+  cart.push({ id: bundleId, title: bundle.title, price: bundle.price, icon: '📦', accentColor: '#FFB800' });
+  updateCartUI();
+  showToast(`✓ ${bundle.title} bundle added!`);
+  renderBundles();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+  renderProducts(activeFilter);
+  renderBundles();
+}
+
+function updateCartUI() {
+  const count = cart.length;
+  const total = cart.reduce((s, c) => s + c.price, 0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.classList.add('pop');
+  setTimeout(() => countEl.classList.remove('pop'), 300);
+
+  document.getElementById('cartTotal').textContent = `$${total}`;
+
+  const itemsEl = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty.<br>Add some products to get started!</p></div>`;
+    return;
+  }
+  itemsEl.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-art" style="background:${item.accentColor}22">
+        <span style="font-size:24px">${item.icon}</span>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-title">${item.title}</div>
+        <div class="cart-item-price">$${item.price}</div>
+      </div>
+      <button class="cart-remove" onclick="removeFromCart('${item.id}')">✕</button>
+    </div>`).join('');
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const drawer = document.getElementById('cartDrawer');
+  overlay.classList.toggle('open');
+  drawer.classList.toggle('open');
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+  showToast('🎉 Redirecting to checkout… (connect your payment processor)');
+  setTimeout(() => toggleCart(), 1200);
+}
+
+// ── MODAL ───────────────────────────────────────────────────────────────
+function openModal(id) {
+  const p = products.find(pr => pr.id === id);
+  if (!p) return;
+  currentProduct = p;
+  const inCart = cart.some(c => c.id === id);
+  const origHtml = p.orig ? `<span style="font-size:16px;color:var(--grey2);text-decoration:line-through;margin-right:10px">$${p.orig}</span>` : '';
+  const saveHtml = p.orig ? `<span style="font-size:13px;color:var(--gold);font-weight:600"> — Save $${p.orig - p.price}</span>` : '';
+  const pagesHtml = p.pages ? `<span class="include-tag">${p.pages} Pages</span>` : '';
+
+  document.getElementById('productModal').innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="product-rank-bar" style="margin-bottom:6px">
+          <div class="rank-dot" style="background:${p.rankColor}"></div>
+          <span class="rank-label" style="color:${p.rankColor}">${p.rankLabel}</span>
+        </div>
+        <div class="modal-title">${p.title}</div>
+        <div class="modal-subtitle">${p.subtitle}</div>
+      </div>
+      <button class="cart-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;justify-content:center;margin-bottom:20px;background:${p.bgColor};border-radius:12px;padding:24px">
+        ${makeProductArt({...p, id:'m'+p.id})}
+      </div>
+      <p style="color:var(--text);font-size:14px;line-height:1.7;margin-bottom:16px">${p.desc}</p>
+      <div style="margin-bottom:16px">
+        ${pagesHtml}
+        ${p.includes.map(i => `<span class="include-tag">${i}</span>`).join(' ')}
+      </div>
+      <div class="modal-section-title">What's Included</div>
+      <ul class="modal-list">
+        ${p.fullDesc.map(d => `<li>${d}</li>`).join('')}
+      </ul>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;background:var(--surface2);border-radius:8px">
+        <span style="font-size:20px">📥</span>
+        <span style="font-size:12px;color:var(--grey)"><strong style="color:var(--white)">${p.downloads.toLocaleString()}+ downloads</strong> · Instant delivery · Resell license included</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div>
+        ${origHtml}
+        <span class="modal-price">$${p.price}</span>
+        ${saveHtml}
+      </div>
+      <button class="add-btn ${inCart ? 'added' : ''}" style="padding:14px 28px;font-size:15px" onclick="addToCart(event,${p.id});closeModal()">
+        ${inCart ? '✓ In Cart' : '+ Add to Cart'}
+      </button>
+    </div>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── TOAST ───────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── INIT ────────────────────────────────────────────────────────────────
+renderMarquee();
+renderProducts('all');
+renderBundles();
+renderTestimonials();
+renderFAQ();
+updateCartUI();
+</script>
+</body>
+</html>
